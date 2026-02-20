@@ -1,4 +1,4 @@
-## StatsView
+## MetricView
 
 Developed a dynamic dashboard built with React-based web application that provides key insights into important business metrics. It helps track sales, user activity, and profitability in an interactive, easy-to-understand interface.
 
