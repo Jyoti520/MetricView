@@ -8,9 +8,9 @@ import MainSection from "../commonComps/MainSection";
 
 function Dashboard() {
   return (
-    <MainSection title={"Welcome"}>
+    <MainSection title={"Dashboard"}>
         <motion.div
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-2 lg:grid-cols-4 mb-6"
+          className="grid grid-cols-1 gap-4 sm:gap-6 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration:1}}
@@ -18,13 +18,13 @@ function Dashboard() {
           <StatsCards
             name="Total sales"
             icon={Zap}
-            color="#6366F1"
+            color="#10b981"
             value="$7548"
           />
           <StatsCards
             name="New Users"
             icon={Users}
-            color="orange"
+            color="#9457EB"
             value="649"
           />
           <StatsCards
@@ -36,11 +36,11 @@ function Dashboard() {
           <StatsCards
             name="Conversion rate"
             icon={BarChart}
-            color="#6EF787"
+            color="#3b82fc"
             value="$11,345"
           />
         </motion.div>
-        <div className="grid grid-cols-1 gap-8 mb-4 lg:grid-cols-2 sm:grid-cols-1">
+        <div className="grid grid-cols-1 gap-8  lg:grid-cols-2 sm:grid-cols-1">
           <SalesOverviewChart />
           <CategoryDistributionChart />
           <SalesChannelChart />

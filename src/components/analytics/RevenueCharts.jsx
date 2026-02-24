@@ -16,22 +16,22 @@ const revenueData=[
 function RevenueCharts() {
 
 
-   const [selectedTimeRange, setSelectedTimeRange] = useState("this.Month");
+   const [selectedTimeRange, setSelectedTimeRange] = useState("this Month");
   return (
     <motion.div
-         className="bg-gradient-to-tr from-indigo-500/10 to-slate-900/10 shadow-lg backdrop-blur-lg rounded-xl p-6 border-2 border-indigo-500/30 mb-6"
+         className="bg-white/5 shadow-xl backdrop-blur-xl rounded-xl p-6 border-2 border-white/10 mb-6"
          initial={{ opacity: 0, y: 20 }}
          animate={{ opacity: 1, y: 0 }}
          transition={{ delay: 0.1 }}
        >
          <div className="flex justify-between items-center mb-6">
-           <h2 className="text-center text-xl font-normal text-gray-300">
+           <h2 className="text-center text-lg text-gray-400">
              Revenue vs Target
            </h2>
            <select
-          className="bg-white/10 text-gray-600 rounded-md px-3 py-1  focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="bg-white/5 text-gray-500 rounded-full px-3 py-1  focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
           value={selectedTimeRange}
-          onChange={() => setSelectedTimeRange(e.target.value)}
+          onChange={(e) => setSelectedTimeRange(e.target.value)}
           >
             <option >this Week</option>
             <option >this Month</option>
@@ -45,16 +45,18 @@ function RevenueCharts() {
              <AreaChart data={revenueData}>
                <XAxis
                  dataKey={"month"}
-                 stroke="#bcbcbc"
+                 stroke="#9CA3AF"
                 
                />
-               <YAxis stroke="#bcbcbc"  />
+               <YAxis stroke="#9CA3AF"  />
                <Tooltip
                  contentStyle={{
                    backgroundColor:"rgba(31,41,55,0.8)",
-                   borderColor: "#888d84",
+                   borderColor: "#374151",
+                   borderRadius:"8px"
                  }}
-                 itemStyle={{ color: "#D1D5DB" }}
+                  itemStyle={{ color: "#E5E7EB" }}
+            labelStyle={{color:"#F3F4F5"}}
                />
                <Legend/>
                <Area
@@ -63,7 +65,7 @@ function RevenueCharts() {
                  stroke="#6366f1"
                  strokeWidth={2}
                  fill="#6366f1"
-                 fillOpacity={0.6}
+                 fillOpacity={0.3}
                  
                />
                 <Area

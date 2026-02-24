@@ -4,8 +4,8 @@
 export default function Header({title}) {
 
   return (
-    <header className=' p-4 flex justify-between items-center  text-gray-400 mb-2 text-xl z-10 px-4 dark'>
-      <h3 className="text-3xl">{title} <span className="text-indigo-400">Charlie</span></h3>
+    <header className=' p-6 flex justify-between items-center text-gray-300 mb-2 text-xl z-10 dark'>
+      <h3 className="text-xl sm:text-2xl">{title}</h3>
     </header>
   );
 }

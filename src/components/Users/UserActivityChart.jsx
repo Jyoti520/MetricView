@@ -1,6 +1,7 @@
 import React from 'react'
 import { Bar, BarChart, XAxis, YAxis, ResponsiveContainer,Tooltip,Legend  } from 'recharts'
 import { motion } from 'framer-motion'
+import ChartSection from '../commonComps/ChartSection';
 
 
 
@@ -16,16 +17,7 @@ import { motion } from 'framer-motion'
 
 function UserActivityChart() {
   return (
-    <motion.div
-    className="bg-gradient-to-tr from-indigo-500/10 to-slate-900/10 shadow-lg backdrop-blur-lg rounded-xl p-4 border-2 border-indigo-500/30"
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.1 }}
-  >
-    <h2 className="text-left text-lg font-medium text-gray-300">
-      User Activity
-    </h2>
-    <div className="h-80">
+    <ChartSection title='Hourly Activity'>
       <ResponsiveContainer
         width={"100%"}
         height={"100%"}
@@ -34,30 +26,31 @@ function UserActivityChart() {
           
 
         
-          <XAxis dataKey="name" stroke="#bcbcbc" spacing={4} />
-          <YAxis stroke="#bcbcbc"/>
+          <XAxis dataKey="name" stroke="#9CA3AF" angle={-35} tick={{fill:"#9CA3AF", fontSize:12}} height={60} textAnchor='end'/>
+          <YAxis stroke="#9CA3AF" fontSize={12}/>
 
          
           <Tooltip
             contentStyle={{
-              backgroundColor: "rgba(31,41,55,0.8)",
-              borderColor: "#888d84",
+              backgroundColor: "#111827",
+              borderColor: "#374151",
+              borderRadius:"8px"
             }}
-            itemStyle={{ color: "#D1D5DB" }}
+            itemStyle={{ color: "#E5E7EB" }}
+            labelStyle={{color:"#F3F4F5"}}
           />
-          <Legend fontSize={30} fontFamily={"Arial"}/>
+          <Legend/>
 
         
-          <Bar dataKey="0-4"   stackId={'a'}  fill="#EC48F9" barSize={30}/>
-          <Bar dataKey="4-8"   stackId={'a'}  fill="#FFD700" barSize={30}/>
-          <Bar dataKey="8-12"  stackId={'a'}  fill="#6EE787" barSize={30}/>
-          <Bar dataKey="12-16" stackId={'a'}  fill="#ff7474" barSize={30}/>
-          <Bar dataKey="16-20" stackId={'a'}  fill="#8f5cf6" barSize={30}/>
-          <Bar dataKey="20-24" stackId={'a'}  fill="#FF33A6" barSize={30}/>
+          <Bar dataKey="0-4"   stackId={'a'}  fill="#3b82f6" opacity={0.25} barSize={20} borderRadius="50px"/>
+          <Bar dataKey="4-8"   stackId={'a'}  fill="#6366F1" opacity={0.35} barSize={20}/>
+          <Bar dataKey="8-12"  stackId={'a'}  fill="#6366F1" opacity={0.50} barSize={20}/>
+          <Bar dataKey="12-16" stackId={'a'}  fill="#6366F1" opacity={0.65} barSize={20}/>
+          <Bar dataKey="16-20" stackId={'a'}  fill="#6366F1" opacity={0.80} barSize={20}/>
+          <Bar dataKey="20-24" stackId={'a'}  fill="#6366F1" opacity={0.1} barSize={20}/>
         </BarChart>
       </ResponsiveContainer>
-    </div>
-  </motion.div>
+    </ChartSection>
   )
 }
 

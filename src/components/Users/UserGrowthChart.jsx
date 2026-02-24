@@ -1,4 +1,4 @@
-import React from 'react'
+import React from "react";
 import {
   Legend,
   CartesianGrid,
@@ -8,10 +8,9 @@ import {
   Tooltip,
   XAxis,
   YAxis,
-  
 } from "recharts";
 import { motion } from "framer-motion";
-import ChartSection from '../commonComps/ChartSection';
+import ChartSection from "../commonComps/ChartSection";
 
 const USER_DATA = [
   { month: "Jul", users: 2000 },
@@ -25,44 +24,42 @@ const USER_DATA = [
   { month: "Mar", users: 7000 },
 ];
 
-
 function UserGrowthChart() {
   return (
-    <ChartSection
-           title='Users Rate'
-         >
-             <ResponsiveContainer
-               width={"100%"}
-               height={"100%"}
-               
-             >
-               <LineChart data={USER_DATA}>
-                 <XAxis
-                   dataKey={"month"}
-                   stroke="#bcbcbc"
-                 />
-                 <YAxis stroke="#bcbcbc" />
-                 <Tooltip
-                   contentStyle={{
-                     backgroundColor:"rgba(31,41,55,0.8)",
-                     borderColor: "#888d84",
-                   }}
-                   itemStyle={{ color: "#8b5cf6" }}
-                 />
-                 <Line
-                   type="monotone"
-                   dataKey="users"
-                   stroke='#8b5cf6'
-                  
-              strokeWidth={3}
-              dot={{strokeWidth:0, r:4, fill:"#c4b5fd"}}
-              activeDot={{strokeWidth:2, r:5, stroke:"#8b5cf6"}}
-                 />
-                  <Legend/>
-               </LineChart>
-             </ResponsiveContainer>
-           </ChartSection>
-  )
+    <ChartSection title="Users Rate">
+      <ResponsiveContainer width={"100%"} height={"100%"}>
+        <LineChart data={USER_DATA}>
+          <XAxis
+            dataKey="month"
+            stroke="#9CA3AF"
+            tick={{ fill: "#9CA3AF", fontSize: 12 }}
+            height={60}
+            
+          />
+          <YAxis stroke="#9CA3AF" fontSize={12} />
+
+          <Tooltip
+            contentStyle={{
+              backgroundColor: "#111827",
+              borderColor: "#374151",
+              borderRadius: "8px",
+            }}
+            itemStyle={{ color: "#E5E7EB" }}
+            labelStyle={{ color: "#F3F4F5" }}
+          />
+          <Line
+            type="monotone"
+            dataKey="users"
+            stroke="#8b5cf6"
+            strokeWidth={3}
+            dot={{ strokeWidth: 0, r: 4, fill: "#c4b5fd" }}
+            activeDot={{ strokeWidth: 2, r: 5, stroke: "#8b5cf6" }}
+          />
+          <Legend />
+        </LineChart>
+      </ResponsiveContainer>
+    </ChartSection>
+  );
 }
 
-export default UserGrowthChart
+export default UserGrowthChart;

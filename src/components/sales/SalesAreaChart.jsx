@@ -32,13 +32,13 @@ function SalesAreaChart() {
       transition={{ delay: 0.1 }}
     >
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-left text-xl font-medium text-gray-400">
+        <h2 className="text-left text-lg font-medium text-gray-400">
           Sales overview
         </h2>
         <select
           name=""
           id=""
-          className="bg-white/10 text-gray-100 rounded-md px-3 py-1  focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="bg-white/10 text-gray-100 rounded-md px-3 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           value={selectedTimeRange}
           onChange={() => setSelectedTimeRange(e.target.value)}
         >

@@ -9,7 +9,6 @@ import {
   YAxis,
   Cell,
 } from "recharts";
-import { motion } from "framer-motion";
 import ChartSection from "../commonComps/ChartSection";
 
 const salesData = [
@@ -20,9 +19,10 @@ const salesData = [
   { name: "Direct Sales", sales: 2000 },
 ];
 
-const COLORS = ["#FF5733", "#33FF57", "#3357FF", "#FF33A6", "#FF8333"];
+const COLORS = ["#7C3AED", "#8B5CF6", "#A78BFA", "#C4B5FD", "#DDD6FE"];
 
 function SalesChannelChart() {
+  const sortedData= [...salesData.sort((a,b)=> b.sales - a.sales)];
   return (
     <ChartSection
       className="lg:col-span-2"
@@ -33,25 +33,28 @@ function SalesChannelChart() {
           height={"100%"}
          
         >
-          <BarChart data={salesData}>
+          <BarChart data={sortedData}>
 
             {/* X and Y axes */}
-            <XAxis dataKey="name" stroke="#bcbcbc" spacing={4} />
-            <YAxis stroke="#bcbcbc" />
+            <XAxis dataKey="name" stroke="#9CA3AF" tick={{fill:"#9CA3AF", fontSize:16}}/>
+            <YAxis stroke="#9CA3AF" tick={{fill:"#9CA3AF", fontSize:16}} />
 
             {/* Tooltip and Legend */}
             <Tooltip
               contentStyle={{
-                backgroundColor: "rgba(31,41,55,0.8)",
-                borderColor: "#888d84",
-              }}
-              itemStyle={{ color: "#fff"}}
+              backgroundColor: "rgba(0,0,0,0.75)",
+              borderColor: "#8B5CF6",
+              borderRadius: "8px",
+            }}
+            cursor={{fill:"rgba(124,58,237,0.1)"}}
+            itemStyle={{ color: "#E9D5FF" }}
+            labelStyle={{ color: "#C3B5FD" }}
             />
-            <Legend fontSize={30}/>
+            <Legend/>
 
             {/* Bar chart with sales data */}
-            <Bar dataKey="sales" fill="#10b981" barSize={100}>
-              {salesData.map((entry, index) => (
+            <Bar dataKey="sales" fill="#8B5CF6" barSize={50} radius={[6, 6, 0, 0]}>
+              {sortedData.map((entry, index) => (
                 <Cell
                   key={`cell-${index}`}
                   fill={COLORS[index % COLORS.length]}

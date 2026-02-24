@@ -8,6 +8,7 @@ import {
   Legend,
   ResponsiveContainer
 } from 'recharts';
+import ChartSection from '../commonComps/ChartSection';
 
 const userDemographicData=[
   {name:"18-24", value:20},
@@ -18,21 +19,15 @@ const userDemographicData=[
   
 ]
   // Custom colors for each category
-  const COLORS = ['#6EE787', '#EC48F9', '#FFD700', '#ff7474', '#FF33A6'];
+  const COLORS = ['#3b82fc', '#22C550', '#F59E0B', '#EF4444', '#8B5CF6'];
 
  
 function UserDemographicChart() {
   return (
-    <motion.div
-    className="bg-gradient-to-tr from-indigo-500/10 to-slate-900/10 shadow-lg backdrop-blur-lg rounded-xl p-4 border-2 border-indigo-500/30 lg:col-span-2 mb-2"
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.2 }}
+    <ChartSection
+    className="lg:col-span-2 mb-2"
+    title='User Demographics'
   >
-      <h2 className="text-left text-xl font-normal text-gray-300">
-    User Demographics
-  </h2>
-<div className="h-80">
   <AnimatePresence>
   <ResponsiveContainer width={"100%"} height={'100%'} >
   <PieChart>
@@ -42,8 +37,8 @@ function UserDemographicChart() {
       cx="50%" // Center X position
       cy="50%" // Center Y position
       outerRadius={100}
-      fill="#8884d8"
-      fontSize={18}
+      fill="#9CA3AF"
+      fontSize={14}
       label={({name, percent}) => `${name} ${(percent * 100).toFixed(0)}%`}
     >
       {userDemographicData.map((entry, index) => (
@@ -51,14 +46,15 @@ function UserDemographicChart() {
       ))}
     </Pie>
     
-        <Tooltip contentStyle={{backgroundColor:"rgba(31,41,55,0.8)",
-             borderColor:"#888d84"}} itemStyle={{color:"#fff"}} />
+        <Tooltip contentStyle={{backgroundColor: "#111827",
+              borderColor: "#374151",
+              borderRadius:"8px"}}      itemStyle={{ color: "#E5E7EB" }}
+            labelStyle={{color:"#F3F4F5"}} />
         <Legend />
   </PieChart>
 </ResponsiveContainer>
 </AnimatePresence>
-</div>
-</motion.div>
+</ChartSection>
   )
 }
 
