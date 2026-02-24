@@ -27,12 +27,12 @@ function UserRetention() {
     <ChartSection className="" title="user retention">
       <ResponsiveContainer width={"100%"} height={"100%"}>
         <LineChart data={userRetentionData}>
-          <XAxis dataKey="day" stroke="#bcbcbc" />
-          <YAxis stroke="#bcbcbc" />
+          <XAxis dataKey="day" stroke="#9CA3AF" />
+          <YAxis stroke="#9CA3AF" />
           <Tooltip
             contentStyle={{
               backgroundColor: "rgba(31,41,55,0.8)",
-              borderColor: "#888d84",
+              borderColor: "#9CA3AF",
             }}
           />
           <Legend />

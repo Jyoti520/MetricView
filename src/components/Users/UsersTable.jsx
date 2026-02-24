@@ -49,24 +49,24 @@ const USER_DATA = [
 function UsersTable() {
 
 const [search, setSearch]=useState("")
-const [data, setData]= useState(USER_DATA)
+const [users, setUsers]= useState(USER_DATA)
 
 const handleSearch=(e)=>{
     
    const searchInput=e.target.value.toLowerCase()
    setSearch(searchInput)
-  const filteredData= data.filter((user=>  user.name.toLowerCase().includes(searchInput) || user.role.toLowerCase().includes(searchInput)))
+  const filteredData= USER_DATA.filter((user=>  user.name.toLowerCase().includes(searchInput) || user.role.toLowerCase().includes(searchInput)))
    setData(filteredData)
 }
    
    const deleteuser=(id)=>{
-     setData(data.filter((user=>user.id !==id)))
+     setUsers(users.filter((user=>user.id !==id)))
    }
 
   return (
-    <div className="bg-gradient-to-r from-indigo-500/10 to-slate-900/10 shadow-lg backdrop-blur-lg rounded-xl p-4 border-2 border-indigo-500/30 py-4 px-6 border-t-2 mb-6">
+    <div className="bg-white/5 shadow-lg backdrop-blur-xl rounded-xl p-4 border-2 border-white/10 py-4 px-6 border-t-2 mb-6">
     <div className="flex flex-col sm:flex-row justify-between items-center mb-6">
-      <h3 className="text-lg font-medium text-gray-200 mb-2">Users</h3>
+      <h3 className="text-base font-medium text-gray-200 mb-2">Users</h3>
 
       <div className="relative">
         <input
@@ -82,38 +82,35 @@ const handleSearch=(e)=>{
 
      <div className="overflow-auto">
     
-    <table className="min-w-full divide-y-2 divide-indigo-900/10">
+    <table className="min-w-full divide-y-2 divide-white/5">
     <thead>
-     <tr className="text-violet-400">
-      <th className="px-6 py-4 tracking-tighter">NAME</th>
-      <th className="px-6 py-4 tracking-tighter">EMAIL</th>
-      <th className="px-6 py-4 tracking-tighter">ROLE</th>
-      <th className="px-6 py-4 tracking-tighter">STATUS</th>
-      <th className="px-6 py-4 tracking-tighter"></th>
+     <tr className="text-gray-500 text-xs uppercase font-medium ">
+      <th className="px-6 py-4 tracking-wider">NAME</th>
+      <th className="px-6 py-4 tracking-wider">EMAIL</th>
+      <th className="px-6 py-4 tracking-wider">ROLE</th>
+      <th className="px-6 py-4 tracking-wider">STATUS</th>
+      <th className="px-6 py-4 tracking-wider"></th>
     </tr>
     </thead>
-    <tbody className="divide-y-2">
+    <tbody className="divide-y-2 divide-white/5">
       
-    {data.map((user) => {
-       return ( <>
-     <tr key={user.id} >
-         <td className="flex items-center gap-4 px-6 py-3 whitespace-nowrap text-md text-gray-100 font-medium text-left">
-            <img src={user.avatar} alt="profile" className='size-10 rounded-full border border-amber-100' />
+    {USER_DATA.map((user) => {
+       return ( 
+     <tr key={user.id}>
+         <td className="flex items-center  gap-4 px-6 py-3 whitespace-nowrap text-sm text-gray-200">
+            <img src={user.avatar} alt="profile" className='size-8 rounded-full border border-indigo-500' />
             {user.name}
         </td>
-          <td className="px-6 py-3 whitespace-nowrap text-md text-gray-100 font-medium text-left">{user.email}</td>
-          <td className="px-6 py-3 whitespace-nowrap text-md text-gray-100 font-medium text-left">{user.role}</td>
-          <td className={`px-6 py-2 whitespace-nowrap text-md text-gray-100 font-medium text-left ${user.status=="Active" ? "text-green-400": "text-red-500"} `}>{user.status}</td>
-         <td> <button className=" ml-4"> 
-        <EditIcon size={20} color="cyan"/>
-      </button>
-      <button className=" ml-4" onClick={()=>deleteuser(user.id)}> 
-        <Trash size={24} color="red"/>
+          <td className="px-6 py-3 whitespace-nowrap text-sm text-gray-200 font-medium">{user.email}</td>
+          <td className="px-6 py-3 whitespace-nowrap text-sm text-gray-200 font-medium">{user.role}</td>
+          <td className={`px-3 py-1 whitespace-nowrap text-xs text-gray-200 font-semibold ${user.status==="Active" ? "bg-green-500/20 text-green-400": "bg-red-500/20 text-red-400"} `}>{user.status}</td>
+         <td> 
+      <button className="ml-4" onClick={()=>deleteuser(user.id)}> 
+        <Trash size={20} color="red"/>
       </button>
           </td>
 
-      </tr>
-      </>)
+      </tr>)
       })}
       
     </tbody>

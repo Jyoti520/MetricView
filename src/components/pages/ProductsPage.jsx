@@ -12,10 +12,9 @@ import CategoryDistributionChart from '../charts/CategoryDistributionChart'
 import MainSection from "../commonComps/MainSection";
 function ProductsPage() {
   return (
-      <MainSection>
+      <MainSection title='Product Performance'>
         <motion.div
-          className="grid grid-cols-1 gap-4 py-6 px-6 md:grid-cols-2 sm:grid-cols-1 sm:gap-2
-    lg:grid-cols-4 mb-8"
+          className="grid grid-cols-1 gap-4 sm:gap-6 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1}}
@@ -23,7 +22,7 @@ function ProductsPage() {
           <StatsCards
             name="Total Products"
             icon={Package2}
-            color="#6566F1"
+            color="#8B5CF6"
             value={3359}
           ></StatsCards>
           <StatsCards
@@ -35,7 +34,7 @@ function ProductsPage() {
           <StatsCards
             name="Low Stock"
             icon={AlertTriangleIcon}
-            color="#EC4899"
+            color="#EF4444"
             value={28}
           ></StatsCards>
           <StatsCards
@@ -48,7 +47,7 @@ function ProductsPage() {
 
         <ProductsTable />
 
-        <div className="max-w-[100%] grid grid-cols-1 gap-8 lg:grid-cols-2 mb-8">
+        <div className="max-w-[100%] grid grid-cols-1 gap-8 lg:grid-cols-2">
           <SalesByProduct />
           <CategoryDistributionChart/>
         </div>

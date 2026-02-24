@@ -7,6 +7,15 @@ export default {
       fontFamily: {
         inter: ["Inter", "sans-serif"],
       },
+      colors:{
+        chart:{
+          primary:"",
+          secondary:"",
+          accent:"",
+          danger:""
+
+        }
+      }
     },
   },
   plugins: [],

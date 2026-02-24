@@ -13,11 +13,9 @@ function App() {
     <>
       <div
         className="flex h-screen text-gray-100 overflow-hidden 
-    bg-gradient-to-tr from-gray-900  to-black"
+    bg-gradient-to-r from-slate-950 to-black"
       >
-        <div className="fixed inset-0 -z-10">
-          
-        </div>
+        
 
         <Sidebar />
 

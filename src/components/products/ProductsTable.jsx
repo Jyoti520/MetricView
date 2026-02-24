@@ -1,7 +1,7 @@
 import React from "react";
 import { useState } from "react";
 
-import { Search, Edit, Trash2 } from "lucide-react";
+import { Search, X } from "lucide-react";
 
 const PRODUCT_DATA = [
   {
@@ -45,7 +45,7 @@ const PRODUCT_DATA = [
     stock: 250,
   },
   {
-    id: 0,
+    id: 5,
     productName: "BreezeX Fan",
     category: "Home Appliances",
     price: 49.99,
@@ -56,30 +56,30 @@ const PRODUCT_DATA = [
 
 function ProductsTable() {
   const [search, setSearch] = useState("");
-  const [data, setData] = useState(PRODUCT_DATA);
+  const [products, setProducts] = useState(PRODUCT_DATA);
 
   const handleSearch = (e) => {
     const searchInput = e.target.value.toLowerCase();
     setSearch(searchInput);
-    const filteredData = PRODUCT_DATA.filter(
+    const filteredData = products.filter(
       (product) =>
-        product.productName.toLowerCase().includes(searchInput) ||
-        product.category.toLowerCase().includes(searchInput)
+        product.productName.toLowerCase().includes(search) ||
+        product.category.toLowerCase().includes(search)
     );
-    setData(filteredData);
+    setProducts(filteredData);
   };
 
   const deleteProduct = (id) => {
-    setData(data.filter((product) => product.id !== id));
+    setData((prev)=> prev.filter((product) => product.id !== id));
   };
 
   return (
     <>
-      <div className="bg-gradient-to-r from-indigo-500/10 to-slate-900/10 shadow-lg backdrop-blur-lg rounded-xl p-4 border-2 border-indigo-500/30 py-4 px-6 border-t-2 mb-6">
-        <div className="flex justify-between items-center mb-6">
-          <h3 className="text-md sm:text-lg font-medium text-gray-200 mb-2">
-            Product List
-          </h3>
+      <div className="bg-white/5 shadow-xl backdrop-blur-xl rounded-xl p-6 border-2 border-white/10 mb-6">
+        <div className="flex justify-between items-center mb-6 overflow-x-auto">
+          <h2 className="text-sm sm:text-lg font-semibold text-gray-200">
+            Products
+          </h2>
 
           <div className="relative">
             <input
@@ -87,69 +87,64 @@ function ProductsTable() {
               value={search}
               placeholder="Search Products here..."
               onChange={handleSearch}
-              className="bg-white/10 placeholder:text-gray-400
-    focus:outline-none focus:ring-2 focus:ring-indigo-600  pl-4 rounded-md py-2 pr-6 transition"
+              className="bg-white/5 placeholder:text-gray-400
+     focus:outline-none focus:ring-2 focus:ring-purple-600 rounded-full pl-4 py-2 pr-10 transition text-sm text-gray-200"
             />
-            <Search size={19} className="absolute top-2.5 right-2" />
+            <Search size={19} className="absolute top-1/2 right-3 -translate-y-1/2 text-purple-500" />
           </div>
         </div>
 
         <div className="overflow-auto">
-          <table className="min-w-full divide-y-2 divide-indigo-900/10">
+          <table className="min-w-full divide-y-2 divide-white/5">
             <thead>
-              <tr className="text-indigo-500 font-medium">
-                <th className="px-6 py-4 tracking-tighter">
-                  NAME
+              <tr className="text-gray-400 text-xs uppercase font-medium tracking-wider">
+                <th className="px-6 py-4 text-left">
+                  Product Name
                 </th>
-                <th className="px-6 py-4 tracking-tighter">
-                  PRICE
+                <th className="px-6 py-4 text-left">
+                  Category
                 </th>
-                <th className="px-6 py-4 tracking-tighter ">
-                  CATEGORY
+                <th className="px-6 py-4 text-right">
+                  Price
                 </th>
-                <th className="px-6 py-4 tracking-tighter">
-                  SALES
+                <th className="px-6 py-4 text-right">
+                  Sales
                 </th>
-                <th className="px-6 py-4 tracking-tighter">
-                  STOCK
+                <th className="px-6 py-4 text-right">
+                  Stock
                 </th>
-                <th className="px-6 py-4 tracking-tighter"></th>
+                <th className="px-6 py-4 text-center">
+                  Actions
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y-2 divide-indigo-900/10">
-              {data.map((product, index) => {
+            <tbody className="divide-y-2 divide-white/5">
+              {products.map((product) => {
                 return (
-                  <>
-                    <tr key={product.id}>
-                      <td className=" flex flex-col gap-2 px-6 py-3 whitespace-nowrap text-sm text-gray-100 font-medium text-left">
+                    <tr key={product.id} className="hover:bg-white/5 transition">
+                      <td className="px-6 py-3 text-sm text-gray-200 text-left">
                         {product.productName}
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap text-sm text-gray-100 font-medium text-left">
+                      <td className="px-6 py-3 text-sm text-gray-200 text-left">
                         {product.category}
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap text-sm text-gray-100 font-medium text-left">
+                      <td className="px-6 py-3 text-sm text-gray-200 font-medium text-right">
                         {product.price}
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap text-sm text-gray-100 font-medium text-left">
+                      <td className="px-6 py-3 text-sm text-gray-200 font-medium text-right">
                         {product.sales}
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap text-sm text-gray-100 font-medium text-left">
+                      <td className="px-6 py-3 text-sm text-gray-200 font-medium text-right">
                         {product.stock}
                       </td>
-                      <td>
-                        {" "}
-                        <button className=" ml-4">
-                          <Edit size={20} color="#6366f1" />
-                        </button>
+                      <td className="px-6 py-3 text-sm font-medium text-center">
                         <button
-                          className=" ml-4"
                           onClick={() => deleteProduct(product.id)}
                         >
-                          <Trash2 size={24} color="red" />
+                          <X size={16} color="#EF4444" />
                         </button>
                       </td>
                     </tr>
-                  </>
                 );
               })}
             </tbody>
