@@ -2,12 +2,13 @@ import React from "react";
 import {
   ResponsiveContainer,
   Line,
-  LineChart,
   Tooltip,
   XAxis,
   YAxis,
   Legend,
   CartesianGrid,
+  Area,
+  AreaChart,
 } from "recharts";
 import ChartSection from "../commonComps/ChartSection";
 
@@ -28,34 +29,61 @@ function SalesOverviewChart() {
   return (
     <ChartSection title="Sales Overview">
       <ResponsiveContainer width={"100%"} height={"100%"}>
-        <LineChart data={salesData}>
-          <CartesianGrid stroke="#374151" vertical={false} strokeDasharray='3 3'/>
+        <AreaChart data={salesData} margin={{top:4 , right:16, left:0, bottom:0}}>
+          {/*gradient*/}
+          <defs>
+            <linearGradient id="salesGradient" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="10%" stopColor="#34D399" stopOpacity={0.3} />
+              <stop offset="60%" stopColor="#34D399" stopOpacity={0.08} />
+              <stop offset="100%" stopColor="#34D399" stopOpacity={0} />
+            </linearGradient>
+          </defs>
+
+          <CartesianGrid
+            stroke="rgba(255, 255, 255, 0.04)"
+            strokeDasharray="3 3"
+          />
           <XAxis
             dataKey="month"
-            stroke="#D5D3DB"
-            tick={{ fill: "#D5D3DB", fontSize: 12 }}
-           
+            stroke="#9CA3AF"
+            tick={{ fill: "#9CA3AF", fontSize: 12 }}
+            interval={0}
+            padding={{left:10, right:10}}
           />
-          <YAxis stroke="#9CA3AF" fontSize={12} />
-          <Legend/>
+          <YAxis
+            stroke="#9CA3AF"
+            domain={[0, "auto"]}
+            tick={{ fill: "#9CA3AF", fontSize: 12 }}
+            tickFormatter={value => `${value / 1000}k`}
+          />
+
+          {/* Tooltip and Legend */}
           <Tooltip
+            formatter={value => [`${value.toLocaleString()}`, "Sales"]}
             contentStyle={{
               backgroundColor: "rgba(0,0,0,0.75)",
-              borderColor: "#8B5CF6",
-              borderRadius: "8px",
+              borderColor: "rgba(52, 211, 153, 0.25)",
+              borderRadius: "10px",
             }}
-            itemStyle={{ color: "#E5E7EB" }}
-            labelStyle={{ color: "#F3F4F5" }}
+            itemStyle={{ color: "#E5E7EB", fontSize:13 }}
+            labelStyle={{ color: "#34D399", fontSize:12 }}
+            cursor={{stroke:"rgba(52,211,153,0.15)", strokeWidth: 1 }}
           />
-          <Line
+          <Area
             type="monotone"
             dataKey="sales"
-            stroke="#9457EB"
+            fill="url(#salesGradient)"
+            stroke="#10B981"
             strokeWidth={2}
-            dot={{ strokeWidth: 0, r: 3, fill: "#9683EC" }}
-            activeDot={{ strokeWidth: 2, r: 2 }}
+            dot={false}
+            activeDot={{
+              r: 5,
+              fill: "#34D399",
+              stroke: "#34D399",
+              strokeWidth: 2,
+            }}
           />
-        </LineChart>
+        </AreaChart>
       </ResponsiveContainer>
     </ChartSection>
   );

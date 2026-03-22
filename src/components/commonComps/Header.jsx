@@ -4,8 +4,8 @@
 export default function Header({title}) {
 
   return (
-    <header className=' p-6 flex justify-between items-center text-gray-300 mb-2 text-xl z-10 dark'>
-      <h3 className="text-xl sm:text-2xl">{title}</h3>
+    <header className='sticky top-0 z-10 backdrop-blur shrink-0 px-6 py-5 flex justify-between items-center text-gray-300'>
+      <h3 className="text-lg sm:text-xl md:text-2xl font-medium">{title}</h3>
     </header>
   );
 }

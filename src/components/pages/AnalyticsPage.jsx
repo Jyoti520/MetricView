@@ -8,11 +8,11 @@ import MainSection from "../commonComps/MainSection";
 
 function AnalyticsPage() {
   return (
-    <MainSection>
+    <MainSection title='Analytics'>
       <OverviewCards />
       <RevenueCharts />
 
-      <div className="max-w-[100%] grid grid-cols-1 gap-8 sm:grid-cols-2 ">
+      <div className="max-w-[100%] grid grid-cols-1 lg:grid-cols-2 gap-8">
         <ChannelPerformance />
         <ProductPerformance />
         <UserRetention />

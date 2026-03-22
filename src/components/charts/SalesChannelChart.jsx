@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Legend,
   ResponsiveContainer,
@@ -8,6 +8,7 @@ import {
   XAxis,
   YAxis,
   Cell,
+  CartesianGrid,
 } from "recharts";
 import ChartSection from "../commonComps/ChartSection";
 
@@ -19,51 +20,83 @@ const salesData = [
   { name: "Direct Sales", sales: 2000 },
 ];
 
-const COLORS = ["#7C3AED", "#8B5CF6", "#A78BFA", "#C4B5FD", "#DDD6FE"];
+const COLORS = ["#7C3AED","#8B5CF6", "#9661F7", "#A78BFA", "#C5B5FD"];
 
 function SalesChannelChart() {
-  const sortedData= [...salesData.sort((a,b)=> b.sales - a.sales)];
+  const [activeIndex, setActiveIndex] = useState(null);
+  const sortedData = [...salesData].sort((a, b) => b.sales - a.sales);
+
   return (
-    <ChartSection
-      className="lg:col-span-2"
-      title="sales through channel"
-    >
-        <ResponsiveContainer
-          width={"100%"}
-          height={"100%"}
-         
+    <ChartSection className="lg:col-span-2" title="Sales by channel">
+      <ResponsiveContainer width={"100%"} height={"100%"}>
+        <BarChart
+          data={sortedData}
+          onMouseLeave={() => setActiveIndex(null)}
+          margin={{ top: 4, right: 4, left: 0, bottom: 0 }}
         >
-          <BarChart data={sortedData}>
-
-            {/* X and Y axes */}
-            <XAxis dataKey="name" stroke="#9CA3AF" tick={{fill:"#9CA3AF", fontSize:16}}/>
-            <YAxis stroke="#9CA3AF" tick={{fill:"#9CA3AF", fontSize:16}} />
-
-            {/* Tooltip and Legend */}
-            <Tooltip
-              contentStyle={{
+          <defs>
+            {COLORS.map((c, i) => (
+              <linearGradient
+                key={i}
+                id={`barchart${i}`}
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
+                <stop offset="0%" stopColor={c} stopOpacity={1} />
+                <stop offset="100%" stopColor={c} stopOpacity={0.6} />
+              </linearGradient>
+            ))}
+          </defs>
+          <CartesianGrid
+            stroke="rgba(255,255,255,0.04)"
+            strokeDasharray="4 4"
+          />
+          {/* X and Y axes */}
+          <XAxis
+            dataKey="name"
+            stroke="#9CA3AF"
+            tick={{ fill: "#9CA3AF", fontSize: 12 }}
+          />
+          <YAxis
+            stroke="#9CA3AF"
+            tick={{ fill: "#9CA3AF", fontSize: 12 }}
+            tickFormatter={(v) => `$${v / 1000}k`}
+          />
+          <Tooltip
+            formatter={(value,name) => [`$${value.toLocaleString()}`, name]}
+            contentStyle={{
               backgroundColor: "rgba(0,0,0,0.75)",
-              borderColor: "#8B5CF6",
-              borderRadius: "8px",
+              borderColor: "rgba(139,92,246,0.25)",
+              borderRadius: "10px",
             }}
-            cursor={{fill:"rgba(124,58,237,0.1)"}}
-            itemStyle={{ color: "#E9D5FF" }}
-            labelStyle={{ color: "#C3B5FD" }}
-            />
-            <Legend/>
+            cursor={{ fill: "rgba(139,92,246,0.08)", radius: 8 }}
+            itemStyle={{ color: "#E5E7EB" }}
+            labelStyle={{ color: "#A78BFA" }}
+          />
 
-            {/* Bar chart with sales data */}
-            <Bar dataKey="sales" fill="#8B5CF6" barSize={50} radius={[6, 6, 0, 0]}>
-              {sortedData.map((entry, index) => (
-                <Cell
-                  key={`cell-${index}`}
-                  fill={COLORS[index % COLORS.length]}
-                />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-      </ChartSection>
+          {/* Bar chart with sales data */}
+          <Bar
+            dataKey="sales"
+            barSize={36}
+            radius={[8, 8, 0, 0]}
+            onMouseEnter={(_, i) => setActiveIndex(i)}
+          >
+            {sortedData.map((_, i) => (
+              <Cell
+                key={`cell-${i}`}
+                fill={`url(#barchart${i})`}
+                opacity={
+                  activeIndex === null || activeIndex === i ? 1 : 0.25
+                }
+                style={{ transition: "opacity 0.2s" }}
+              />
+            ))}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartSection>
   );
 }
 

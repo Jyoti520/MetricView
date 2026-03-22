@@ -1,68 +1,69 @@
-import React from 'react'
+import React from "react";
 import {
-  Legend,
   ResponsiveContainer,
-  Bar,
-  BarChart,
   Tooltip,
   XAxis,
   YAxis,
-  Cell,
+  LineChart,
+  Line,
+  CartesianGrid,
 } from "recharts";
-import ChartSection from '../commonComps/ChartSection';
+import ChartSection from "../commonComps/ChartSection";
 
-const dailySales=[
-{ week: "Mon", sales: 1000 },
-{ week: "Tue", sales: 1200 },
-{ week: "Wed", sales: 800 },
-{ week: "Thu", sales: 900 },
-{ week: "Fri", sales: 1500 },
-{ week: "Sat", sales: 1100 },
-{ week: "Sun", sales: 1300 },
-
-]
-
+const dailySales = [
+  { day: "Mon", sales: 920 },
+  { day: "Tue", sales: 1340 },
+  { day: "Wed", sales: 780 },
+  { day: "Thu", sales: 1125 },
+  { day: "Fri", sales: 1890 },
+  { day: "Sat", sales: 1560 },
+  { day: "Sun", sales: 1210 },
+];
 
 function DailyOrders() {
   return (
-    <ChartSection
-    title='Sales trend'
-  >
-      <ResponsiveContainer
-        width={"100%"}
-        height={"100%"}
-       
-      >
-        <BarChart data={dailySales}>
-
+    <ChartSection title="Weekly Sales Trend">
+      <ResponsiveContainer width={"100%"} height={"100%"}>
+        <LineChart data={dailySales}>
+          <CartesianGrid
+            horizontal={false}
+            strokeDasharray="3 3"
+            stroke="rgba(255,255,255,0.04)"
+          />
           {/* X and Y axes */}
-          <XAxis dataKey="week" stroke="#bcbcbc" spacing={4} />
-          <YAxis stroke="#bcbcbc" />
-
-          {/* Tooltip and Legend */}
+          <XAxis
+            dataKey="day"
+            stroke="#9CA3AF"
+            tick={{ fill: "#9CA3AF", fontSize: 12 }}
+          />
+          <YAxis
+            stroke="#9CA3AF"
+            tick={{ fill: "#9CA3AF", fontSize: 12 }}
+            tickFormatter={(v) => `$${v / 1000}k`}
+          />
           <Tooltip
             contentStyle={{
-              backgroundColor: "rgba(31,41,55,0.8)",
-              borderColor: "#888d84",
+              backgroundColor: "rgba(0,0,0,0.75)",
+              borderColor: "rgba(16,185,129,0.25)",
+              borderRadius: "10px",
             }}
-            itemStyle={{ color: "#fff"}}
+            itemStyle={{ color: "#E5E7EB", fontWeight: 600 }}
+            labelStyle={{ color: "#34D399" }}
+            formatter={(v) => `$${v.toLocaleString()}`}
+            cursor={{stroke:"rgba(52,211,153,0.15)", strokeWidth: 1 }}
           />
-          <Legend />
-
-          {/* Bar chart with sales data */}
-          <Bar dataKey="sales" fill="#10b981" barSize={30}>
-            {dailySales.map((entry, index) => (
-              <Cell
-                key={`cell-${index}`}
-                fill={"#10b981"}
-                opacity={0.6}
-              />
-            ))}
-          </Bar>
-        </BarChart>
+          <Line
+            type="monotone"
+            dataKey="sales"
+            stroke="#34D399"
+            strokeWidth={2}
+            dot={{ strokeWidth: 0, r: 3, fill: "#34D399" }}
+            activeDot={{ strokeWidth: 2, r: 5, stroke: "#10B981" }}
+          />
+        </LineChart>
       </ResponsiveContainer>
     </ChartSection>
-  )
+  );
 }
 
-export default DailyOrders
+export default DailyOrders;

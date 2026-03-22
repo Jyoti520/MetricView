@@ -1,62 +1,82 @@
-import React from 'react'
-import {AnimatePresence, motion} from 'framer-motion'
+import React from "react";
+import { AnimatePresence } from "framer-motion";
 import {
-  PieChart,
-  Pie,
   Cell,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
   Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
-const salesByCategory = [
-    { name: 'Electronics', value: 500 },
-    { name: 'Clothing', value: 200 },
-    { name: 'Furniture', value: 150 },
-    { name: 'Toys', value: 300 },
-    { name: 'Groceries', value: 180 },
-  ];
+} from "recharts";
+import ChartSection from "../commonComps/ChartSection";
 
-  const COLORS = ['#6EE787', '#EC48F9', '#FFD700', '#ff7474', '#FF33A6'];
+const salesByCategory = [
+  { name: "Electronics", value: 500 },
+  { name: "Clothing", value: 200 },
+  { name: "Furniture", value: 150 },
+  { name: "Toys", value: 300 },
+  { name: "Groceries", value: 180 },
+];
+
+const COLORS = {
+  Electronics: "#8B5Cf6",
+  Clothing: "#F43F5E",
+  Furniture: "#34D399",
+  Toys: "#94A3B8",
+  Groceries: "#FB923C",
+};
+
 function SalesBycategoryChart() {
+  const sortedCategory = [...salesByCategory].sort((a, b) => b.value - a.value);
+  const totalSales = salesByCategory.reduce(
+    (sum, data) => sum + data.value,
+    0,
+  );
+  const percentData = sortedCategory.map((item) => ({
+    ...item,
+    percentage: ((item.value / totalSales) * 100).toFixed(0),
+  }));
+
   return (
-    <motion.div
-          className="bg-gradient-to-r from-indigo-500/10 to-slate-900/10 shadow-lg backdrop-blur-lg rounded-xl p-4 border-2 border-indigo-500/30"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-            <h2 className="text-left text-xl font-normal text-gray-400">
-          Sales by category
-        </h2>
-      <div className="h-80">
-        <AnimatePresence>
-      <ResponsiveContainer width={"100%"} height={'100%'} >
-        <PieChart>
-          <Pie
-            data={salesByCategory}
-            dataKey="value"
-            nameKey="name"
-            cx="50%" // Center X position
-            cy="50%" // Center Y position
-            outerRadius={100}
-            fill="#8884d8"
-           
-            label={({name, percent}) => `${name} ${(percent * 100).toFixed(0)}%`}
+    <ChartSection title="Sales by category">
+        <ResponsiveContainer width={"100%"} height={"100%"}>
+          <BarChart
+            layout="vertical"
+            data={percentData}
+            margin={{ top: 10, right: 30, left: 20, bottom: 0 }}
+            barSize={20}
           >
-            {salesByCategory.map((entry, index) => (
-              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-            ))}
-          </Pie>
-          
-              <Tooltip contentStyle={{backgroundColor:"rgba(31,41,55,0.8)",
-                  borderColor:"#888d84"}} itemStyle={{color:"#fff"}} />
-              <Legend />
-        </PieChart>
-      </ResponsiveContainer>
-      </AnimatePresence>
-      </div>
-    </motion.div>
-  )
+           <CartesianGrid horizontal={false} strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)"/>
+            {/* X and Y axes */}
+            <XAxis type="number" stroke="#9CA3AF" tick={{fill:"#9CA3AF", fontSize:12}} tickFormatter={(v)=> `$${v}`}/>
+            <YAxis dataKey="name" type="category" stroke="#9CA3AF" width={80} tick={{fill:"#9CA3AF", fontSize:12}} />
+
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "rgba(0,0,0,0.75)",
+                borderColor: "rgba(16,185,219,0.25)",
+                borderRadius: "10px",
+              }}
+              cursor={{ fill: "rgba(255,255,255,0.06)" }}
+              itemStyle={{ color: "#E5E7EB"}}
+              labelStyle={{ color: "#34D399" }}
+              
+            />
+            <Bar
+              dataKey="value"
+              radius={[0, 9, 9, 0]}
+            >
+              {percentData.map((data, index) => (
+                <Cell key={`cell-${index}`} fill={COLORS[data.name]} fillOpacity={0.9}/>
+              ))}
+            </Bar>
+            
+          </BarChart>
+        </ResponsiveContainer>
+    </ChartSection>
+  );
 }
 
-export default SalesBycategoryChart
+export default SalesBycategoryChart;

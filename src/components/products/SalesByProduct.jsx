@@ -7,6 +7,7 @@ import {
   Tooltip,
   XAxis,
   YAxis,
+  CartesianGrid,
 } from "recharts";
 import ChartSection from "../commonComps/ChartSection";
 
@@ -25,50 +26,53 @@ const salesData = [
   { month: "Jun", sales: 8100 },
 ];
 
-// Custom colors for each category
-const COLORS = [
-  "#FF0733",
-  "#33FF57",
-  "#3357FF",
-  "#FF33A6",
-  "#FF9333",
-  "#7EF978",
-];
-
 function SalesByProduct() {
   return (
     <ChartSection title="Sales by Product">
       <ResponsiveContainer width={"100%"} height={"100%"}>
         <LineChart
           data={salesData}
-          margin={{ top: 10, right: 20, left: 0, bottom: 5 }}
+          margin={{ top: 4, right: 4, left: 0, bottom: 0 }}
         >
+          <CartesianGrid
+            strokeDasharray="4 4"
+            stroke="rgba(255, 255, 255, 0.04)"
+          />
           <XAxis
             dataKey="month"
-            stroke="#D5D3DB"
-            tick={{ fill: "#D5D3DB", fontSize: 12 }}
+            stroke="#9CA3AF"
+            tick={{ fill: "#9CA3AF", fontSize: 12 }}
+            interval={0}
           />
-          <YAxis stroke="#9CA3AF" fontSize={12} />
+          <YAxis
+            stroke="#9CA3AF"
+            tick={{ fill: "#9CA3AF", fontSize: 12 }}
+            tickFormatter={(v) => `$${v / 1000}k`}
+          />
           <Tooltip
             contentStyle={{
               backgroundColor: "rgba(0,0,0,0.75)",
-              borderColor: "#8B5CF6",
-              borderRadius: "8px",
+              borderColor: "rgba(251,146,60,0.25)",
+              borderRadius: "10px",
             }}
             itemStyle={{ color: "#E5E7EB" }}
-            labelStyle={{ color: "#F3F4F5" }}
+            labelStyle={{ color: "#FB923C" }}
+            formatter={(value) => [`$${value.toLocaleString()}`, "Sales"]}
+            cursor={{stroke:"rgba(251,146,60,0.15)", strokeWidth:1}}
           />
           <Line
-            dot={{ r: 5, fill: "#8B5CF6", strokeWidth: 0 }}
-            activeDot={{ r: 4, fill: "#8B5CF6", strokeWidth: 0 }}
             type="monotone"
             dataKey="sales"
-            stroke="#5321B6"
-            fill="#7C3AED"
-            fillOpacity={0.08}
-            strokeWidth={2}
+            stroke="#FB923C"
+            strokeWidth={2.5}
+            dot={false}
+            activeDot={{
+              r: 5,
+              fill: "#FB923C",
+              stroke: "#FB923C",
+              strokeWidth: 2,
+            }}
           />
-          <Legend/>
         </LineChart>
       </ResponsiveContainer>
     </ChartSection>

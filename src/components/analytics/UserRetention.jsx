@@ -1,13 +1,11 @@
-import { motion } from "framer-motion";
 import React from "react";
 import {
-  LineChart,
+  AreaChart,
   CartesianGrid,
   XAxis,
   YAxis,
   Tooltip,
-  Legend,
-  Line,
+  Area,
   ResponsiveContainer,
 } from "recharts";
 import ChartSection from "../commonComps/ChartSection";
@@ -24,35 +22,56 @@ function UserRetention() {
     { day: "Week 8", retention: 30 },
   ];
   return (
-    <ChartSection className="" title="user retention">
+    <ChartSection title="User Retention">
       <ResponsiveContainer width={"100%"} height={"100%"}>
-        <LineChart data={userRetentionData}>
-          <XAxis dataKey="day" stroke="#9CA3AF" />
-          <YAxis stroke="#9CA3AF" />
+        <AreaChart
+          data={userRetentionData}
+          margin={{ top: 4, right: 4, left: 0, bottom:0 }}
+        >
+          <defs>
+            <linearGradient id="retentionGrad" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stopColor="#F43F5E" stopOpacity={0.25}/>
+              <stop offset="100%" stopColor="#F43F5E" stopOpacity={0}/>
+            </linearGradient>
+          </defs>
+          <CartesianGrid
+            strokeDasharray="4 4"
+            stroke="rgba(255, 255, 255, 0.04)"
+          />
+          <XAxis
+            dataKey="day"
+            stroke="#9CA3AF"
+            tick={{ fill:"#9CA3AF", fontSize: 12 }}
+            interval={0}
+          />
+          <YAxis stroke="#9CA3AF" domain={[0, 100]} tick={{ fill:"#9CA3AF", fontSize: 12 }} tickFormatter={v=> `${v}%`}/>
+      
           <Tooltip
             contentStyle={{
-              backgroundColor: "rgba(31,41,55,0.8)",
-              borderColor: "#9CA3AF",
+              backgroundColor: "rgba(0,0,0,0.75)",
+              borderColor: "rgba(244,63,94,0.25)",
+              borderRadius: "10px",
             }}
+            labelStyle={{ fill: "#F43F5E", fontSize: 12 }}
+            itemStyle={{ color: "#E5E7EB" }}
+            tickFormatter={(v)=> [`${v}%`, "Retention"]}
+            cursor={{stroke:"rgba(244,63,94,0.15)", strokeWidth:1}}
           />
-          <Legend />
-          <Line
+
+          <Area
             type="monotone"
             dataKey="retention"
-            stroke="#14b8a6"
-            strokeWidth={3}
-            dot={{
-              r: 4,
-              fill: "#5eead4", // lighter teal
-              strokeWidth: 0,
-            }}
+            stroke="#F43F5E"
+            strokeWidth={2}
+            fill="url(#retentionGrad)"
+            dot={false}
             activeDot={{
-              r: 6,
-              stroke: "#8b5cf6",
+              r: 5,
+              stroke: "#BE185D",
               strokeWidth: 2,
             }}
           />
-        </LineChart>
+        </AreaChart>
       </ResponsiveContainer>
     </ChartSection>
   );

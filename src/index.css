@@ -22,3 +22,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
   display: none;
 }
 
+.recharts-sector:focus{
+  outline: 2px solid #6366F1;
+  outline-offset: 2px;
+}
+

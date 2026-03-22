@@ -10,6 +10,7 @@ import ProductsTable from "../products/ProductsTable";
 import SalesByProduct from "../products/SalesByProduct";
 import CategoryDistributionChart from '../charts/CategoryDistributionChart'
 import MainSection from "../commonComps/MainSection";
+import TopSellingProduct from "../products/TopSellingProduct";
 function ProductsPage() {
   return (
       <MainSection title='Product Performance'>
@@ -20,36 +21,41 @@ function ProductsPage() {
           transition={{ duration: 1}}
         >
           <StatsCards
-            name="Total Products"
+            title="Total Products"
             icon={Package2}
-            color="#8B5CF6"
+            bgColor="bg-orange-500/10"
+            color="#FB923C"
             value={3359}
           ></StatsCards>
           <StatsCards
-            name="Top Selling"
+            title="Top Selling"
             icon={TrendingUpIcon}
-            color="#6EE787"
+            bgColor="bg-emerald-500/10"
+            color="#34D399"
             value={78}
           ></StatsCards>
           <StatsCards
-            name="Low Stock"
+            title="Total Revenue"
+            icon={DollarSign}
+            bgColor="bg-violet-500/10"
+            color="#A78BFA"
+            value={"$175,345"}
+          ></StatsCards>
+          <StatsCards
+            title="Low Stock"
             icon={AlertTriangleIcon}
+            bgColor="bg-red-500/10"
             color="#EF4444"
             value={28}
           ></StatsCards>
-          <StatsCards
-            name="Total Revenue"
-            icon={DollarSign}
-            color="#108981"
-            value={"$175,345"}
-          ></StatsCards>
+          
         </motion.div>
 
         <ProductsTable />
 
         <div className="max-w-[100%] grid grid-cols-1 gap-8 lg:grid-cols-2">
           <SalesByProduct />
-          <CategoryDistributionChart/>
+          <TopSellingProduct/>
         </div>
       </MainSection>
   );

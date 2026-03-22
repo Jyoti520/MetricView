@@ -46,91 +46,97 @@ const orderStatus = [
 ];
 function OrdersTable() {
   const [search, setSearch] = useState("");
-  const [orders, setOrders] = useState(orderStatus);
+
   const statusBadge = {
-    Delivered: "bg-green-500/20 text-green-400",
-    Pending: "bg-red-500/20 text-red-400",
-    Shipped: "bg-yellow-500/20 text-yellow-400",
+    Delivered: "bg-emerald-500/10 text-emerald-400",
+    Pending: "bg-amber-600/10 text-amber-400",
+    Shipped: "bg-sky-500/10 text-sky-400",
+    Processing: "bg-violet-500/10 text-violet-400",
   };
 
-  const handleSearch = (e) => {
-    const searchInput = e.target.value.toLowerCase();
-    setSearch(searchInput);
-    const filteredData = orderStatus.filter(
-      (order) =>
-        order.category.toLowerCase().includes(searchInput) 
+  const filteredData = orderStatus.filter((order) => {
+    const searchInput = search.toLowerCase();
+    return (
+      order.category.toLowerCase().includes(searchInput) ||
+      order.status.toLowerCase().includes(searchInput) ||
+      order.orderId.toString().toLowerCase().includes(searchInput)
     );
-    setOrders(filteredData);
-  };
+  });
 
   return (
-    <div className="bg-white/5 shadow-xl backdrop-blur-xl rounded-xl p-6 border-2 border-white/10 mb-6">
-      <div className="flex justify-between items-center mb-6 overflow-x-auto">
-        <h2 className="text-sm sm:text-lg font-semibold text-gray-200">
+    <div className="bg-white/5 shadow-xl backdrop-blur-xl rounded-xl p-6 border border-white/10">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-4">
+        <h2 className="text-sm sm:text-lg font-medium text-gray-200">
           Orders
         </h2>
 
-        <div className="relative">
+        <div className="relative p-2">
           <input
             type="text"
             value={search}
             placeholder="Search Orders here..."
-            onChange={handleSearch}
-            className="bg-white/5 placeholder:text-gray-400
-     focus:outline-none focus:ring-2 focus:ring-purple-600 rounded-full pl-4 py-2 pr-10 transition text-sm text-gray-200"
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full sm:w-64 bg-white/5 placeholder:text-gray-500 border-2 border-white/5
+     focus:outline-none focus:border-sky-500/50 rounded-full pl-4 py-2 pr-10 transition text-xs text-gray-200"
           />
           <Search
-            size={19}
-            className="absolute top-1/2 right-3 -translate-y-1/2 text-purple-500"
+            size={18}
+            className="absolute top-1/2 right-4 -translate-y-1/2 text-sky-400"
           />
         </div>
       </div>
 
-      <div className="overflow-auto">
-        <table className="min-w-full divide-y-2 divide-white/5">
+      <div className="overflow-x-auto">
+        <table className="min-w-full divide-y divide-white/5">
           <thead>
-            <tr className="text-gray-400 font-medium uppercase text-xs tracking-wider">
-              <th className="px-6 py-4 text-center">ID</th>
-              <th className="px-6 py-4 text-center">
+            <tr className="text-gray-500 font-medium text-xs tracking-wide">
+              <th className="px-3 sm:px-6 py-4 text-center">Id</th>
+              <th className="hidden sm:table-cell px-4 sm:px-6 py-4 text-center">
                 Date
               </th>
-              <th className="px-6 py-4 text-center">Category</th>
-              <th className="px-6 py-4 text-center">
-                Price Per Item
-              </th>
-              <th className="px-6 py-4 text-center">Status</th>
+              <th className="px-3 sm:px-6 py-4 text-center">Category</th>
+              <th className="px-3 sm:px-6 py-4 text-center">Price Per Item</th>
+              <th className="px-3 sm:px-6 py-4 text-center">Status</th>
             </tr>
           </thead>
           <tbody className="divide-y-2 divide-white/5">
-            {orders.map((order) => {
+            {filteredData.map((order) => {
               return (
-                  <tr key={order.orderId} className="hover:bg-white/5 transition">
-                    <td className="px-6 py-3 text-sm text-gray-200 text-center">
-                      {order.orderId}
-                    </td>
-                    <td className="px-6 py-3 text-sm text-gray-200 text-center">
-                      {order.date}
-                    </td>
-                    <td className="px-6 py-3 text-sm text-gray-200 text-center">
-                      {order.category}
-                    </td>
-                    <td className="px-6 py-3 text-sm text-gray-200 text-center">
-                      {order.totalOrderValue / order.quantity}
-                    </td>
-                    <td
-                      className={`px-6 py-3 text-sm font-medium text-center`}
+                <tr
+                  key={order.orderId}
+                  className="hover:bg-sky-500/5 transition"
+                >
+                  <td className="px-3 sm:px-6 py-3 text-sm text-gray-200 text-center">
+                    {order.orderId}
+                  </td>
+                  <td className="hidden sm:table-cell px-6 py-3 text-sm text-gray-200 text-center">
+                    {order.date}
+                  </td>
+                  <td className="px-3 sm:px-6 py-3 text-sm text-gray-200 text-center">
+                    {order.category}
+                  </td>
+                  <td className="px-3 sm:px-6 py-3 text-sm text-gray-200 text-center">
+                    {`$${(order.totalOrderValue / order.quantity).toFixed(2)}`}
+                  </td>
+                  <td
+                    className={`px-3 sm:px-6 py-3 text-sm text-center`}
+                  >
+                    <span
+                      className={`px-2.5 py-0.5 rounded-lg text-xs font-medium tracking-wide ${statusBadge[order.status]}`}
                     >
-                      <span
-                        className={`px-2 py-1 rounded-full text-xs font-medium ${statusBadge[order.status]}`}
-                      >
-                        {order.status}
-                      </span>
-                    </td>
-                  </tr>
+                      {order.status}
+                    </span>
+                  </td>
+                </tr>
               );
             })}
           </tbody>
         </table>
+        {filteredData.length === 0 && (
+          <p className="text-center text-gray-500 py-6 text-sm">
+            No Orders found
+          </p>
+        )}
       </div>
     </div>
   );

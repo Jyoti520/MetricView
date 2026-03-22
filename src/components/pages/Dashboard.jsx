@@ -10,37 +10,41 @@ function Dashboard() {
   return (
     <MainSection title={"Dashboard"}>
         <motion.div
-          className="grid grid-cols-1 gap-4 sm:gap-6 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-6"
+          className="grid grid-cols-1 gap-4 sm:gap-6 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration:1}}
         >
           <StatsCards
-            name="Total sales"
+            title="Total sales"
+            bgColor="bg-emerald-500/10"
             icon={Zap}
-            color="#10b981"
+            color="#10B981"
             value="$7548"
           />
           <StatsCards
-            name="New Users"
+            title="New Users"
             icon={Users}
-            color="#9457EB"
+            bgColor="bg-rose-500/10"
+            color="#FB7185"
             value="649"
           />
           <StatsCards
-            name="Total Products"
+            title="Total Products"
             icon={ShoppingBag}
-            color="#EC4899"
+            bgColor="bg-orange-500/10"
+            color="#FB923C"
             value="15475"
           />
           <StatsCards
-            name="Conversion rate"
+            title="Conversion rate"
             icon={BarChart}
-            color="#3b82fc"
+            bgColor="bg-violet-500/10"
+            color="#9B6FF8"
             value="$11,345"
           />
         </motion.div>
-        <div className="grid grid-cols-1 gap-8  lg:grid-cols-2 sm:grid-cols-1">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 sm:grid-cols-1">
           <SalesOverviewChart />
           <CategoryDistributionChart />
           <SalesChannelChart />

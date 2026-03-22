@@ -4,7 +4,7 @@ import Security from '../settings/Security'
 import DangerZone from '../settings/DangerZone'
 import MainSection from '../commonComps/MainSection'
 
-function SettingPage() {
+function ProfilePage() {
   return (
       <MainSection>
        <Profile/>
@@ -15,4 +15,4 @@ function SettingPage() {
   )
 }
 
-export default SettingPage
+export default ProfilePage

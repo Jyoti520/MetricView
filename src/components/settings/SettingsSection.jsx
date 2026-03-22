@@ -1,19 +1,20 @@
 import { motion } from "framer-motion";
-import React from "react";
 
-function SettingsSection({ icon: Icon, title, children }) {
+function SettingsSection({ icon: Icon, title, children, delay=0, danger=false }) {
   return (
     <motion.div
-      className="bg-white/5 shadow-xl backdrop-blur-xl rounded-xl border-2 border-white/10 mb-6 p-6"
-      initial={{ opacity: 0, y: 20 }}
+      className="bg-white/5 hover:bg-white/[0.07] backdrop-blur-xl rounded-2xl mb-4 border border-white/10 transition-colors duration-200"
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.2 }}
+      transition={{ delay, duration:0.4, ease:[0.25, 0.1, 0.25, 1] }}
     >
-      <div className="flex items-start justify-start mb-4">
-        <Icon size={24} className="text-indigo-400 mr-4 font-semibold" />
-        <h2 className="text-sm sm:text-lg text-gray-200 font-medium">{title}</h2>
+      <div className={`flex items-center gap-3 px-5 py-4 border-b ${danger?"border-red-500/15":"border-white/[0.06]"}`}>
+      <div className={`w-8 h-8 flex justify-center items-center flex-shrink-0 p-2 rounded-lg ${danger? "bg-red-500/10":"bg-violet-500/10"}`}>
+        <Icon size={16} className={danger? "text-red-500":"text-violet-400"}/>
+        </div>
+        <h2 className={`text-base text-gray-100 font-medium ${danger? "text-red-500":"text-slate-200"}`}>{title}</h2>
       </div>
-      {children}
+      <div className="px-6 py-5">{children}</div>
     </motion.div>
   );
 }

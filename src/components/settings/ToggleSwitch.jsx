@@ -1,12 +1,11 @@
 
-
 function ToggleSwitch({ label, isOn, onToggle }) {
   return (
     <div className="flex items-center justify-between py-3">
-      <span className="text-gray-200">{label}</span>
+      <span className="text-sm text-gray-200">{label}</span>
       <button
         className={`relative inline-flex items-center h-6 rounded-full w-11  transition-colors focus:outline-none ${
-          isOn ? "bg-indigo-600" : "bg-gray-600"
+          isOn ? "bg-violet-600" : "bg-zinc-600"
         }`}
         onClick={onToggle}
       >

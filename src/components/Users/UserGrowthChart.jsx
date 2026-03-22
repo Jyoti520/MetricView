@@ -1,15 +1,13 @@
 import React from "react";
 import {
-  Legend,
-  CartesianGrid,
   ResponsiveContainer,
-  Line,
-  LineChart,
+  CartesianGrid,
   Tooltip,
   XAxis,
   YAxis,
+  AreaChart,
+  Area,
 } from "recharts";
-import { motion } from "framer-motion";
 import ChartSection from "../commonComps/ChartSection";
 
 const USER_DATA = [
@@ -28,35 +26,53 @@ function UserGrowthChart() {
   return (
     <ChartSection title="Users Rate">
       <ResponsiveContainer width={"100%"} height={"100%"}>
-        <LineChart data={USER_DATA}>
+        <AreaChart
+          data={USER_DATA}
+          margin={{ top: 4, right: 4, left: -16, bottom: 0 }}
+        >
+          <defs>
+            <linearGradient id="userGrowth" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#A855F7" stopOpacity={0.25}></stop>
+              <stop offset="100%" stopColor="#A855F7" stopOpacity={0}></stop>
+            </linearGradient>
+          </defs>
+          <CartesianGrid
+            strokeDasharray="4 4"
+            stroke="rgba(255, 255, 255, 0.04)"
+          />
           <XAxis
             dataKey="month"
             stroke="#9CA3AF"
             tick={{ fill: "#9CA3AF", fontSize: 12 }}
-            height={60}
-            
+            interval={0}
           />
-          <YAxis stroke="#9CA3AF" fontSize={12} />
+          <YAxis
+            stroke="#9CA3AF"
+            tick={{ fill: "#9CA3AF", fontSize: 12 }}
+            tickFormatter={(value) => `${(value / 1000).toFixed(0)}k`}
+          />
 
           <Tooltip
             contentStyle={{
-              backgroundColor: "#111827",
-              borderColor: "#374151",
-              borderRadius: "8px",
+              backgroundColor: "rgba(0,0,0,0.75)",
+              borderColor: "rgba(168,85,247,0.25)",
+              borderRadius: "10px",
             }}
             itemStyle={{ color: "#E5E7EB" }}
-            labelStyle={{ color: "#F3F4F5" }}
+            labelStyle={{ color: "#A855F7" }}
+            formatter={(value) => [`${value.toLocaleString()} users`, "Growth"]}
+            cursor={{ stroke: "rgba(168,85,247,0.08)", strokeWidth: 1 }}
           />
-          <Line
+          <Area
             type="monotone"
             dataKey="users"
-            stroke="#8b5cf6"
-            strokeWidth={3}
-            dot={{ strokeWidth: 0, r: 4, fill: "#c4b5fd" }}
-            activeDot={{ strokeWidth: 2, r: 5, stroke: "#8b5cf6" }}
+            stroke="#A855F7"
+            strokeWidth={2}
+            fill="url(#userGrowth)"
+            dot={false}
+            activeDot={{ strokeWidth: 2, r: 5, stroke: "#A855F7", strokeWidth:2 }}
           />
-          <Legend />
-        </LineChart>
+        </AreaChart>
       </ResponsiveContainer>
     </ChartSection>
   );
