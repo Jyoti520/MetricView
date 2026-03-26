@@ -42,6 +42,7 @@ function ProductPerformance() {
             stroke="#9CA3AF"
             tick={{ fill: "#9CA3Af", fontSize: 12 }}
             tickFormatter={(v) => `$${v / 1000}k`}
+            width={45}
           />
           <Tooltip
             contentStyle={{

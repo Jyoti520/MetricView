@@ -51,7 +51,7 @@ function SalesBycategoryChart() {
            <CartesianGrid horizontal={false} strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)"/>
             {/* X and Y axes */}
             <XAxis type="number" stroke="#9CA3AF" tick={{fill:"#9CA3AF", fontSize:12}} tickFormatter={(v)=> `$${v}`}/>
-            <YAxis dataKey="name" type="category" stroke="#9CA3AF" width={80} tick={{fill:"#9CA3AF", fontSize:12}} />
+            <YAxis dataKey="name" type="category" stroke="#9CA3AF" width={50} tick={{fill:"#9CA3AF", fontSize:12}}/>
 
             <Tooltip
               contentStyle={{

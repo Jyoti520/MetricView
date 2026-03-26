@@ -63,6 +63,7 @@ function SalesChannelChart() {
             stroke="#9CA3AF"
             tick={{ fill: "#9CA3AF", fontSize: 12 }}
             tickFormatter={(v) => `$${v / 1000}k`}
+            width={40}
           />
           <Tooltip
             formatter={(value,name) => [`$${value.toLocaleString()}`, name]}

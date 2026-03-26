@@ -30,6 +30,7 @@ function TopSellingProduct() {
             data={sortedData}
             barSize={6}
             margin={{ top: 4, right: 16, left:20, bottom: 0 }}
+            width={30}
           >
             <CartesianGrid
               stroke="rgba(255,255,255,0.04)"
@@ -46,6 +47,7 @@ function TopSellingProduct() {
               dataKey="productName"
               stroke="#9CA3AF"
               tick={{ fill: "#9CA3AF", fontSize: 12 }}
+              width={40}
             />
             <Tooltip
               formatter={(value) => [value, "Units Sold"]}

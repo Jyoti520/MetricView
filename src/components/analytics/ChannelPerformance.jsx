@@ -20,7 +20,7 @@ const channelPerformance = [
 
 const sortedData = [...channelPerformance].sort((a, b) => b.value - a.value);
 
-const COLORS = ["#A78BFA", "#F97171", "#67E8F9", "#34D399", "#0EA5E9"];
+const COLORS = ["#8B5CF6", "#F97376", "#EC4899", "#10B981", "#0EA5E9"];
 
 function ChannelPerformance() {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -32,10 +32,10 @@ function ChannelPerformance() {
           <PieChart>
             <text
               x="50%"
-              y="44%"
+              y="45%"
               textAnchor="middle"
               dominantBaseline="center"
-              style={{ fill: "#E5E7EB", fontSize: 18, fontWeight: 600 }}
+              style={{ fill: "#E5E7EB", fontSize: 16, fontWeight: 600 }}
             >
               ${total.toLocaleString()}
             </text>
@@ -44,7 +44,7 @@ function ChannelPerformance() {
               y="54%"
               textAnchor="middle"
               dominantBaseline="center"
-              style={{ fill: "#6B7280", fontSize: 11 }}
+              style={{ fill: "#6B7280", fontSize: 11, fontWeight:600 }}
             >
               Total Revenue
             </text>
@@ -83,9 +83,9 @@ function ChannelPerformance() {
               formatter={(value,name) => [`$${value.toLocaleString()}`, name]}
             />
             <Legend
-              wrapperStyle={{ color: "#0EA5E9", fontSize: 12 }}
+              wrapperStyle={{ color: "#0EA5E9", fontSize: 11 }}
               iconType="circle"
-              iconSize={10}
+              iconSize={9}
             />
           </PieChart>
         </ResponsiveContainer>

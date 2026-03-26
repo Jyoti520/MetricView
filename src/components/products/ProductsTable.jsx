@@ -33,7 +33,7 @@ function ProductsTable() {
 
   return (
     <>
-      <div className="bg-white/5 shadow-xl backdrop-blur-xl rounded-xl p-6 border-2 border-white/10 mb-6">
+      <div className="bg-white/5 shadow-xl backdrop-blur-xl rounded-xl p-6 border border-white/5 mb-6">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 overflow-x-auto">
           <h2 className="text-sm sm:text-lg font-medium text-gray-200">
             Products
@@ -45,15 +45,15 @@ function ProductsTable() {
               value={search}
               placeholder="Search Products here..."
               onChange={handleSearch}
-              className="w-full sm:w-64 bg-white/5 placeholder:text-gray-400 border-2 border-white/5
-     focus:outline-none focus:border-orange-600 rounded-full pl-4 py-2 pr-10 transition text-xs text-gray-200"
+              className="w-full sm:w-64 bg-white/5 placeholder:text-gray-400 border border-white/5
+     focus:outline-none focus:border-orange-500/20 rounded-full pl-4 py-2 pr-10 transition text-xs text-gray-200"
             />
-            <Search size={18} className="absolute top-1/2 right-3 -translate-y-1/2 text-orange-400" />
+            <Search size={14} className="absolute top-1/2 right-4 -translate-y-1/2 text-orange-600" />
           </div>
         </div>
 
         <div className="overflow-auto">
-          <table className="min-w-full divide-y-2 divide-white/5">
+          <table className="min-w-full divide-y divide-amber-500/5">
             <thead>
               <tr className="text-gray-400 text-xs tracking-wider">
                 <th className="px-3 sm:px-6 py-4 text-left">
@@ -76,7 +76,7 @@ function ProductsTable() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y-2 divide-white/5">
+            <tbody className="divide-y divide-white/5">
               {products.map((product) => {
                 return (
                     <tr key={product.id} className="hover:bg-orange-500/5 transition">
@@ -99,7 +99,7 @@ function ProductsTable() {
                         <button
                           onClick={() => deleteProduct(product.id)}
                         >
-                          <X size={16} color="#EF4444" />
+                          <X size={14} color="#EF4444" />
                         </button>
                       </td>
                     </tr>

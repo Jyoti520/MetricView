@@ -22,7 +22,7 @@ const colorCodes= {
 }
 function OverviewCards() {
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 sm:gap-4 lg:grid-cols-4 mb-6">
+    <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-4 mb-6">
       {overviewData.map((data, index) => (
         <motion.div
           className="px-5 py-3 bg-white/5 shadow-xl backdrop-blur-xl rounded-xl border border-white/10"
@@ -38,15 +38,15 @@ function OverviewCards() {
           <div className="flex items-center justify-between">
             <div className="flex flex-col gap-1">
               <h3 className="text-sm text-gray-400">{data.name}</h3>
-              <p className="text-xl sm:text-2xl text-gray-100 font-medium">
+              <p className="text-lg sm:text-xl text-gray-100 font-medium">
                 {data.value}
               </p>
             </div>
             <div
-              className={`p-3 rounded-xl ${colorCodes[data.name].split(" ")[0]}`}
+              className={`p-4 rounded-xl ${colorCodes[data.name].split(" ")[0]}`}
             >
               <data.icon
-                size={22}
+                size={18}
                 className={colorCodes[data.name].split(" ")[1]}
               />
             </div>

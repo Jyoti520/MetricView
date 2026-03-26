@@ -50,6 +50,7 @@ function UserGrowthChart() {
             stroke="#9CA3AF"
             tick={{ fill: "#9CA3AF", fontSize: 12 }}
             tickFormatter={(value) => `${(value / 1000).toFixed(0)}k`}
+            width={45}
           />
 
           <Tooltip
@@ -70,7 +71,7 @@ function UserGrowthChart() {
             strokeWidth={2}
             fill="url(#userGrowth)"
             dot={false}
-            activeDot={{ strokeWidth: 2, r: 5, stroke: "#A855F7", strokeWidth:2 }}
+            activeDot={{ strokeWidth: 2, r: 5, stroke: "#A855F7" }}
           />
         </AreaChart>
       </ResponsiveContainer>

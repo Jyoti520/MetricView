@@ -99,7 +99,7 @@ function UserActivityChart() {
   return (
     <ChartSection title="Hourly Activity">
       <ResponsiveContainer width={"100%"} height={"100%"}>
-        <BarChart data={userActivityData} barSize={20} margin={{top:4, right:4, left:0,bottom:0}}>
+        <BarChart data={userActivityData} barSize={16} margin={{top:4, right:4, left:0,bottom:0}}>
 
           <CartesianGrid
             stroke="rgba(255, 255, 255, 0.03)"
@@ -111,7 +111,7 @@ function UserActivityChart() {
             stroke="#9CA3AF"
             tick={{ fill: "#9CA3AF", fontSize: 12 }}
           />
-          <YAxis stroke="#9CA3AF" tick={{ fill: "#9CA3AF", fontSize: 12 }} />
+          <YAxis stroke="#9CA3AF" tick={{ fill: "#9CA3AF", fontSize: 12 }} width={40} />
 
           <Tooltip
             cursor={{ fill: "rgba(124,58,237,0.06)" }}

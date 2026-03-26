@@ -42,9 +42,8 @@ function UserRetention() {
             dataKey="day"
             stroke="#9CA3AF"
             tick={{ fill:"#9CA3AF", fontSize: 12 }}
-            interval={0}
           />
-          <YAxis stroke="#9CA3AF" domain={[0, 100]} tick={{ fill:"#9CA3AF", fontSize: 12 }} tickFormatter={v=> `${v}%`}/>
+          <YAxis stroke="#9CA3AF" domain={[0, 100]} tick={{ fill:"#9CA3AF", fontSize: 12 }} tickFormatter={v=> `${v}%`} width={45}/>
       
           <Tooltip
             contentStyle={{

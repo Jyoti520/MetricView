@@ -9,6 +9,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
+import CustomDropDown from "../commonComps/CustomDropDown";
 
 const revenueData = {
   "This Week": [
@@ -42,6 +43,8 @@ const revenueData = {
   ],
 };
 
+const ranges= ["This Week", "This Month","This Quarter", "This Year"];
+
 function RevenueCharts() {
   const [selectedTimeRange, setSelectedTimeRange] = useState("This Month");
   const rangeData = revenueData[selectedTimeRange];
@@ -52,26 +55,9 @@ function RevenueCharts() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.1 }}
     >
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
-        <h2 className="text-left text-lg text-gray-200">Revenue vs Target</h2>
-        <select
-          className="w-48 min-w-[180px] bg-white/5 text-gray-300 rounded-full px-3 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 text-sm"
-          value={selectedTimeRange}
-          onChange={(e) => setSelectedTimeRange(e.target.value)}
-        >
-          <option className="text-gray-700 font-semibold" value="This Week">
-            This Week
-          </option>
-          <option className="text-gray-700 font-semibold" value="This Month">
-            This Month
-          </option>
-          <option className="text-gray-700 font-semibold" value="This Quarter">
-            This Quarter
-          </option>
-          <option className="text-gray-700 font-semibold" value="This Year">
-            This Year
-          </option>
-        </select>
+      <div className="flex justify-between items-center gap-4 mb-6">
+        <h2 className="text-left text-sm sm:text-lg text-gray-200">Revenue vs Target</h2>
+        <CustomDropDown options={ranges} selectedValue={selectedTimeRange} setSelectedRange={setSelectedTimeRange} accent = {{ border:"border-violet-500", bg:"bg-violet-500/10", text:"text-violet-400"}}/>
       </div>
 
       <div className="h-64 sm:h-80">
@@ -95,12 +81,12 @@ function RevenueCharts() {
               <linearGradient id="targetGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="0%"
-                  stopColor="#A78BFA"
+                  stopColor="#8B5CF6"
                   stopOpacity={0.3}
                 ></stop>
                 <stop
                   offset="100%"
-                  stopColor="#A78BFA"
+                  stopColor="#8B5CF6"
                   stopOpacity={0}
                 ></stop>
               </linearGradient>
@@ -115,6 +101,7 @@ function RevenueCharts() {
               stroke="#9CA3AF"
               tick={{ fill: "#9CA3AF", fontSize: 12 }}
               tickFormatter={(value) => `$${value / 1000}k`}
+              width={45}
             />
             <Tooltip
               formatter={(value,name) => [`$${value.toLocaleString()}`, name.charAt(0).toUpperCase() + name.slice(1)]}
@@ -124,7 +111,7 @@ function RevenueCharts() {
                 borderRadius: "10px",
               }}
               itemStyle={{ color: "#E5E7EB" }}
-              labelStyle={{ color: "#A78BFA" }}
+              labelStyle={{ color: "#8B5CF6" }}
               cursor={{ stroke: "rgba(167,139,250,0.06)", strokeWidth: 1 }}
             />
             <Legend wrapperStyle={{color:"#9CA3Af", fontSize:12}} iconType="circle" iconSize={10}/>
@@ -132,7 +119,7 @@ function RevenueCharts() {
             <Area
               type="monotone"
               dataKey="revenue"
-              stroke="#A78BFA"
+              stroke="#8B5CF6"
               strokeWidth={2}
               fill="url(#revenueGrad)"
               dot={false}

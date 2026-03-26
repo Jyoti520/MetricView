@@ -9,7 +9,8 @@
 }
 
 html, body {
-  overflow: scroll; 
+  overflow: scroll;
+  font-size: 14px; 
   -webkit-overflow-scrolling: touch; /* For smoother scrolling on mobile */
 }
 
@@ -23,7 +24,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 }
 
 .recharts-sector:focus{
-  outline: 2px solid #6366F1;
-  outline-offset: 2px;
+  display:none;
 }
 

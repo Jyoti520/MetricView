@@ -8,14 +8,13 @@ import {
 } from "lucide-react";
 import ProductsTable from "../products/ProductsTable";
 import SalesByProduct from "../products/SalesByProduct";
-import CategoryDistributionChart from '../charts/CategoryDistributionChart'
 import MainSection from "../commonComps/MainSection";
 import TopSellingProduct from "../products/TopSellingProduct";
 function ProductsPage() {
   return (
       <MainSection title='Product Performance'>
         <motion.div
-          className="grid grid-cols-1 gap-4 sm:gap-6 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-6"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1}}

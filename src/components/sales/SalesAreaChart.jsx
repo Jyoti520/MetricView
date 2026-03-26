@@ -8,6 +8,7 @@ import {
   AreaChart,
 } from "recharts";
 import { motion } from "framer-motion";
+import CustomDropDown from "../commonComps/CustomDropDown";
 
 const salesData = {
   "This Week": [
@@ -45,6 +46,7 @@ const salesData = {
     { month: "Dec", sales: 9800 },
   ],
 };
+const ranges= ["This Week", "This Month","This Quarter", "This Year"];
 
 function SalesAreaChart() {
   const [selectedTimeRange, setSelectedTimeRange] = useState("This Month");
@@ -61,18 +63,10 @@ function SalesAreaChart() {
         <h2 className="text-left text-sm sm:text-lg font-medium text-gray-300">
           Sales Trends
         </h2>
-        <select
-          className="w-48 min-w-[180px] bg-white/5 text-gray-100 rounded-full px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium text-sm"
-          value={selectedTimeRange}
-          onChange={(e) => setSelectedTimeRange(e.target.value)}
-        >
-          <option className="text-gray-700 font-semibold" value="This Week">This Week</option>
-          <option className="text-gray-700 font-semibold" value={"This Month"}>This Month</option>
-          <option className="text-gray-700 font-semibold" value="This Quarter">This Quarter</option>
-          <option className="text-gray-700 font-semibold" value="This Year">This Year</option>
-        </select>
+        
+          <CustomDropDown options={ranges} selectedValue={selectedTimeRange} setSelectedRange={setSelectedTimeRange}/>
+         
       </div>
-
       <div className="h-64 sm:h-80">
         <ResponsiveContainer width={"100%"} height={"100%"}>
           <AreaChart data={rangeData} margin={{top:4, right:4, left:0, bottom:0}}>
@@ -85,7 +79,7 @@ function SalesAreaChart() {
           </defs>
 
             <XAxis dataKey={"month"} stroke="#9CA3AF" tick={{fill:"#9CA3AF", fontSize:12}}/>
-            <YAxis stroke="#9CA3AF" tick={{fill:"#9CA3AF", fontSize:12}} tickFormatter={(value)=> `$${Number(value) / 1000 }k`}/>
+            <YAxis stroke="#9CA3AF" tick={{fill:"#9CA3AF", fontSize:12}} tickFormatter={(value)=> `$${Number(value) / 1000 }k`} width={40}/>
 
             <Tooltip
              formatter={(value)=>
@@ -103,7 +97,7 @@ function SalesAreaChart() {
             <Area
               type="monotone"
               dataKey="sales"
-              stroke="url(#salesArea)"
+              stroke="#10B981"
               strokeWidth={2}
               fill="url(#salesArea)"
               dot={false}

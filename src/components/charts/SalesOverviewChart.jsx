@@ -29,7 +29,7 @@ function SalesOverviewChart() {
   return (
     <ChartSection title="Sales Overview">
       <ResponsiveContainer width={"100%"} height={"100%"}>
-        <AreaChart data={salesData} margin={{top:4 , right:16, left:0, bottom:0}}>
+        <AreaChart data={salesData} margin={{top:8 , right:12, left:0, bottom:0}}>
           {/*gradient*/}
           <defs>
             <linearGradient id="salesGradient" x1="0" x2="0" y1="0" y2="1">
@@ -47,14 +47,13 @@ function SalesOverviewChart() {
             dataKey="month"
             stroke="#9CA3AF"
             tick={{ fill: "#9CA3AF", fontSize: 12 }}
-            interval={0}
-            padding={{left:10, right:10}}
           />
           <YAxis
             stroke="#9CA3AF"
             domain={[0, "auto"]}
             tick={{ fill: "#9CA3AF", fontSize: 12 }}
             tickFormatter={value => `${value / 1000}k`}
+            width={40}
           />
 
           {/* Tooltip and Legend */}

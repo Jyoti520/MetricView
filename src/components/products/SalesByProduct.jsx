@@ -42,12 +42,12 @@ function SalesByProduct() {
             dataKey="month"
             stroke="#9CA3AF"
             tick={{ fill: "#9CA3AF", fontSize: 12 }}
-            interval={0}
           />
           <YAxis
             stroke="#9CA3AF"
             tick={{ fill: "#9CA3AF", fontSize: 12 }}
             tickFormatter={(v) => `$${v / 1000}k`}
+            width={40}
           />
           <Tooltip
             contentStyle={{

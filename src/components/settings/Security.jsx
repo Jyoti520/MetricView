@@ -12,14 +12,14 @@ function Security() {
         isOn={twoFactor}
         onToggle={() => setTwoFactor(!twoFactor)}
       />
-        <div className="flex items-center justify-between py-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between py-3">
           <div>
             <p className="text-sm font-medium text-gray-300">Password</p>
             <p className="text-xs text-gray-600 mt-0.5">
               Last changed 30 days ago
             </p>
           </div>
-          <button className="px-4 py-1.5 rounded-lg text-xs font-medium border-2 border-violet-500 text-gray-200 hover:text-white hover:border-violet-500/25 hover:bg-violet-700 transition">
+          <button className="px-4 py-2 rounded-lg text-xs font-medium border border-violet-500 text-gray-200 hover:text-white hover:border-violet-500/25 hover:bg-violet-700 transition w-fit">
             Change Password
           </button>
         </div>

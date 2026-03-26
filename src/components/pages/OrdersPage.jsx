@@ -1,11 +1,8 @@
-import { color, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   CheckCircle2,
   Clock,
   DollarSign,
-  ShoppingBag,
-  ShoppingBagIcon,
-  ShoppingBasket,
   ShoppingCart,
 } from "lucide-react";
 import StatsCard from "../commonComps/StatsCards";
@@ -56,7 +53,7 @@ function OrdersPage() {
     <MainSection title="Orders">
       {/* STaTS */}
       <motion.div
-        className="grid grid-cols-1 gap-4 md:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid grid-cols-1 gap-4 md:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 mb-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}

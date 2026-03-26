@@ -4,18 +4,10 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      screens:{ xs: "480px"},
       fontFamily: {
         inter: ["Inter", "sans-serif"],
       },
-      colors:{
-        chart:{
-          primary:"",
-          secondary:"",
-          accent:"",
-          danger:""
-
-        }
-      }
     },
   },
   plugins: [],

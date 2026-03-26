@@ -31,7 +31,7 @@ function DailyOrders() {
             stroke="#9CA3AF"
             tick={{ fill: "#9CA3AF", fontSize: 12 }}
           />
-          <YAxis stroke="#9CA3AF"  tick={{ fill: "#9CA3AF", fontSize: 12 }}/>
+          <YAxis stroke="#9CA3AF"  tick={{ fill: "#9CA3AF", fontSize: 12 }} width={40}/>
 
           <Tooltip
             contentStyle={{

@@ -45,7 +45,7 @@ function Sidebar() {
       animate={{ width: isSidebarOpen ? 220 : 72 }}
       transition={{ duration: 0.28, ease: "easeInOut" }}
     >
-      <div className="h-full flex flex-col border-r border-violet-500/20 px-3 py-5 transition-all overflow-hidden">
+      <div className="h-full flex flex-col border-r border-violet-500/20 px-3 py-5 transition-all overflow-y-auto">
          {/* Logo */}
         <Logo isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen}/>
 
@@ -58,7 +58,7 @@ function Sidebar() {
               <div key={item.href} className="relative group">
               
                   <Link to={item.href}
-                    className={`flex items-center gap-3 py-2.5 px-2 rounded-lg text-sm transition-colors
+                    className={`flex items-center gap-4 py-2.5 px-2 rounded-lg text-sm transition-colors
                       ${isSidebarOpen ? "justify-start" : " justify-center"}
                       ${
                         isActive
@@ -68,7 +68,7 @@ function Sidebar() {
                   >
                     <div className={`w-8 h-8 rounded-lg flex justify-center items-center flex-shrink-0 transition-colors ${isActive? "bg-violet-500/15 text-violet-400":"bg-white/[0.03] text-gray-500 group-hover:bg-white/[0.06] group-hover:text-gray-400"}`}>
                     <item.icon
-                      size={16}
+                      size={14}
                     /></div>
 
                     <AnimatePresence initial={false}>
@@ -102,7 +102,7 @@ function Sidebar() {
         {/*Profile*/}
           <div className="pt-4 border-t border-white/5 mt-2">
           <Link to={"/profile"} className={`flex items-center gap-3 px-2 py-2 rounded-lg overflow-hidden border ${location.pathname==="/profile"? "bg-violet-500/10 border-violet-500/20":"bg-white/[0.02] border-white/5 hover:bg-white/[0.04]"} ${!isSidebarOpen ? "justify-center" : ""}`}>
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center text-white text-[13px] font-semibold flex-shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center text-white text-sm font-medium flex-shrink-0">
               C
             </div>
             <AnimatePresence initial={false}>
@@ -114,8 +114,8 @@ function Sidebar() {
                   exit={{ opacity: 0, width: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <p className="text-[13px] font-medium text-slate-200 whitespace-nowrap">charles</p>
-                  <p className="text-[11px] text-violet-400/60 whitespace-nowrap">charles@metric.io</p>
+                  <p className="text-sm font-medium text-slate-200 whitespace-nowrap">charles</p>
+                  <p className="text-xs text-violet-400/60 whitespace-nowrap">charles@metric.io</p>
                 </motion.div>
               )}
             </AnimatePresence>
